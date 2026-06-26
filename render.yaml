@@ -1,0 +1,45 @@
+# Render Blueprint для бота-кросспостера — БЕСПЛАТНЫЙ web-сервис (webhook-режим).
+# Публичный URL берётся из RENDER_EXTERNAL_URL автоматически, вписывать не нужно.
+# Внимание: free web-сервис засыпает после ~15 мин простоя — первое сообщение
+# после паузы разбудит его с задержкой ~30-60 сек (Telegram повторит доставку).
+services:
+  - type: web
+    name: crosspost-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python crosspost_bot.py
+    healthCheckPath: /
+    envVars:
+      # площадки для постинга (не секрет, можно править тут)
+      - key: PLATFORMS
+        value: tg,x,ig,boosty,fansly
+      # секреты — задаются в дашборде Render (в репозиторий НЕ попадают)
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: X_API_KEY
+        sync: false
+      - key: X_API_SECRET
+        sync: false
+      - key: X_ACCESS_TOKEN
+        sync: false
+      - key: X_ACCESS_SECRET
+        sync: false
+      - key: IG_USER_ID
+        sync: false
+      - key: IG_ACCESS_TOKEN
+        sync: false
+      - key: IMAGE_PUBLIC_URL
+        sync: false
+      - key: BOOSTY_TOKEN
+        sync: false
+      - key: BOOSTY_BLOG
+        sync: false
+      - key: FANSLY_TOKEN
+        sync: false
+      - key: FANSLY_MEDIA_ID
+        sync: false
